@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAA Lab Exam - Quick Reference</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+        h2 { text-align: center; color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #bdc3c7; padding: 12px; text-align: left; }
+        th { background-color: #34495e; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f2f6; }
+        strong { color: #e74c3c; }
+        .math { font-family: "Courier New", Courier, monospace; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>DAA Lab Exam - Complexity & Algorithm Characteristics</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Exp</th>
+                <th>Algorithm</th>
+                <th>Avg Time</th>
+                <th>Worst Time</th>
+                <th>Space Complexity</th>
+                <th>Unique Characteristics & Viva Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Merge Sort</td>
+                <td class="math">O(n log n)</td>
+                <td class="math">O(n log n)</td>
+                <td class="math">O(n)</td>
+                <td><strong>Stable</strong> sort; strictly follows Divide & Conquer; requires an auxiliary array for the merging phase.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Randomized Quick Sort</td>
+                <td class="math">O(n log n)</td>
+                <td class="math">O(n²)</td>
+                <td class="math">O(log n)</td>
+                <td><strong>In-place</strong> sort; unstable; randomized pivot drastically reduces the probability of hitting the worst-case on sorted data.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Max Heap (Priority Q)</td>
+                <td class="math">O(log n)</td>
+                <td class="math">O(log n)</td>
+                <td class="math">O(n)</td>
+                <td>Maintains a <strong>Complete Binary Tree</strong> property; building the initial heap takes O(n) time.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Counting Sort</td>
+                <td class="math">O(n + k)</td>
+                <td class="math">O(n + k)</td>
+                <td class="math">O(n + k)</td>
+                <td><strong>Non-comparison</strong> based; runs in linear time only when the range (k) is comparable to (n); <strong>Stable</strong>.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Median of Medians</td>
+                <td class="math">O(n)</td>
+                <td class="math">O(n)</td>
+                <td class="math">O(log n)</td>
+                <td>Uses deterministic pivot selection (groups of 5) to guarantee <strong>linear worst-case</strong> time for selection.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Disjoint Set Union</td>
+                <td class="math">O(α(n))</td>
+                <td class="math">O(α(n))</td>
+                <td class="math">O(n)</td>
+                <td>Uses <strong>Path Compression</strong> and <strong>Union by Rank</strong>; amortized time per operation is practically O(1).</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Dijkstra (Fib. Heap)</td>
+                <td class="math">O(V log V + E)</td>
+                <td class="math">O(V log V + E)</td>
+                <td class="math">O(V + E)</td>
+                <td><strong>Greedy</strong> approach; <strong>fails on negative weights</strong>; Fibonacci heap optimizes the decrease-key operation.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>MCM (DP)</td>
+                <td class="math">O(n³)</td>
+                <td class="math">O(n³)</td>
+                <td class="math">O(n²)</td>
+                <td><strong>Dynamic Programming</strong>; utilizes optimal substructure and tabular memoization to minimize scalar multiplications.</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>LCS (DP)</td>
+                <td class="math">O(m × n)</td>
+                <td class="math">O(m × n)</td>
+                <td class="math">O(m × n)</td>
+                <td><strong>Dynamic Programming</strong>; builds a 2D table; unlike substrings, subsequences do not need to be contiguous.</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Huffman Coding</td>
+                <td class="math">O(n log n)</td>
+                <td class="math">O(n log n)</td>
+                <td class="math">O(n)</td>
+                <td><strong>Greedy</strong> approach; builds a tree bottom-up using a Min-Heap; creates optimal variable-length <strong>prefix codes</strong>.</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>Depth First Search</td>
+                <td class="math">O(V + E)</td>
+                <td class="math">O(V + E)</td>
+                <td class="math">O(V)</td>
+                <td>Graph traversal using a <strong>stack/recursion</strong>; highly useful for computing <strong>discovery/finish times</strong> to classify edges.</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Edmonds-Karp</td>
+                <td class="math">O(V E²)</td>
+                <td class="math">O(V E²)</td>
+                <td class="math">O(V + E)</td>
+                <td>Implementation of Ford-Fulkerson; uses <strong>BFS</strong> to find the shortest augmenting path, which <strong>guarantees termination</strong>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

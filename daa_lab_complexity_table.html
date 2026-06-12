@@ -1,0 +1,122 @@
+
+<style>
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);}
+.wrap{padding:1rem 0;}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;}
+.filter-btn{font-size:12px;padding:4px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-secondary);}
+.filter-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+col.c0{width:32px;}
+col.c1{width:130px;}
+col.c2{width:110px;}
+col.c3{width:115px;}
+col.c4{width:105px;}
+col.c5{width:100px;}
+col.c6{width:180px;}
+thead tr{background:var(--color-background-secondary);}
+th{padding:8px 10px;text-align:left;font-size:12px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-secondary);white-space:nowrap;}
+td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-primary);}
+td.num{font-weight:500;color:var(--color-text-secondary);font-size:12px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--color-background-secondary);}
+.algo{font-weight:500;font-size:12px;}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);margin-top:3px;}
+.tag-best{background:#EAF3DE;color:#3B6D11;}
+.tag-avg{background:#E6F1FB;color:#185FA5;}
+.tag-bad{background:#FCEBEB;color:#A32D2D;}
+.tag-warn{background:#FAEEDA;color:#854F0B;}
+.tag-neutral{background:#F1EFE8;color:#5F5E5A;}
+@media(prefers-color-scheme:dark){
+  .tag-best{background:#27500A;color:#C0DD97;}
+  .tag-avg{background:#0C447C;color:#B5D4F4;}
+  .tag-bad{background:#791F1F;color:#F7C1C1;}
+  .tag-warn{background:#633806;color:#FAC775;}
+  .tag-neutral{background:#444441;color:#D3D1C7;}
+}
+.note{font-size:11px;color:var(--color-text-secondary);margin-top:3px;}
+.q{font-size:11px;color:var(--color-text-secondary);}
+</style>
+<h2 class="sr-only">DAA lab algorithm complexity reference table: time and space complexities for 12 algorithms.</h2>
+<div class="wrap">
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-cat="all">All</button>
+  <button class="filter-btn" data-cat="sorting">Sorting</button>
+  <button class="filter-btn" data-cat="graph">Graph</button>
+  <button class="filter-btn" data-cat="dp">Dynamic programming</button>
+  <button class="filter-btn" data-cat="greedy">Greedy</button>
+  <button class="filter-btn" data-cat="ds">Data structures</button>
+</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Algorithm</th>
+      <th>Best case</th>
+      <th>Average case</th>
+      <th>Worst case</th>
+      <th>Space</th>
+      <th>Key characteristic</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+</div>
+</div>
+<script>
+const rows=[
+  {q:1,name:"Merge sort",cat:"sorting",best:"O(n log n)",avg:"O(n log n)",worst:"O(n log n)",space:"O(n)",note:"Stable sort. Always Θ(n log n) regardless of input — no best-case shortcut. Auxiliary array needed for merge step."},
+  {q:2,name:"Randomized quicksort",cat:"sorting",best:"O(n log n)",avg:"O(n log n)",worst:"O(n²)",space:"O(log n)",note:"Randomized pivot avoids worst-case on sorted input. Worst case is extremely unlikely. In-place (stack space only). Not stable."},
+  {q:3,name:"Max heap (priority queue)",cat:"ds",best:"O(1) peek",avg:"O(log n) insert/extract",worst:"O(log n) insert/extract",space:"O(n)",note:"Build-heap is O(n). Heapify up/down is O(log n). Extract-max disturbs the heap structure — must re-heapify."},
+  {q:4,name:"Counting sort",cat:"sorting",best:"O(n+k)",avg:"O(n+k)",worst:"O(n+k)",space:"O(k)",note:"k = range of input (here 0–100, so k=101). Linear time only when k = O(n). Stable. Not comparison-based."},
+  {q:5,name:"Median of medians",cat:"sorting",best:"O(n)",avg:"O(n)",worst:"O(n)",space:"O(log n)",note:"Guaranteed O(n) selection. Groups of 5 trick ensures pivot ≥ 30% of elements. Larger constant than QuickSelect in practice."},
+  {q:6,name:"Disjoint set union (Union-Find)",cat:"ds",best:"O(α(n))",avg:"O(α(n))",worst:"O(α(n))",space:"O(n)",note:"α(n) = inverse Ackermann ≈ constant in practice. Union by rank + path compression together give amortized O(α(n)) per operation."},
+  {q:7,name:"Dijkstra (Fibonacci heap)",cat:"graph",best:"O((V+E) log V)",avg:"O(E + V log V)",worst:"O(E + V log V)",space:"O(V+E)",note:"Binary heap: O((V+E) log V). Fibonacci heap: O(E + V log V) due to O(1) amortized decrease-key. Does not work with negative edges."},
+  {q:8,name:"Matrix chain mult. (DP)",cat:"dp",best:"O(n³)",avg:"O(n³)",worst:"O(n³)",space:"O(n²)",note:"n = number of matrices. Two 2-D tables: m[i][j] for min cost, s[i][j] for split point. Bottom-up fill by chain length."},
+  {q:9,name:"LCS (DP)",cat:"dp",best:"O(mn)",avg:"O(mn)",worst:"O(mn)",space:"O(mn)",note:"m, n = lengths of the two strings. Fill a 2-D DP table. Space can be reduced to O(min(m,n)) if only length needed (not actual sequence)."},
+  {q:10,name:"Huffman coding",cat:"greedy",best:"O(n log n)",avg:"O(n log n)",worst:"O(n log n)",space:"O(n)",note:"n = number of distinct characters. Min-heap of size n; each merge is O(log n). Greedy property: always merge two lowest-frequency nodes."},
+  {q:11,name:"DFS",cat:"graph",best:"O(V+E)",avg:"O(V+E)",worst:"O(V+E)",space:"O(V)",note:"V = vertices, E = edges. Stack space (recursion) is O(V) in worst case (linear chain). Records discovery time d[v] and finish time f[v]."},
+  {q:12,name:"Edmonds-Karp (Ford-Fulkerson)",cat:"graph",best:"O(VE²)",avg:"O(VE²)",worst:"O(VE²)",space:"O(V+E)",note:"Uses BFS to find shortest augmenting path → guarantees O(VE) augmentations × O(E) BFS = O(VE²). Terminates unlike DFS Ford-Fulkerson on irrational capacities."},
+];
+
+function tagClass(t){
+  if(t.includes("α")||t.includes("O(1)")||t.includes("O(n)")&&!t.includes("log"))return "tag-best";
+  if(t.includes("n log n")||t.includes("E + V"))return "tag-avg";
+  if(t.includes("n²")||t.includes("n³")||t.includes("VE²"))return "tag-bad";
+  if(t.includes("n+k")||t.includes("log n"))return "tag-warn";
+  return "tag-neutral";
+}
+
+function render(cat){
+  const tbody=document.getElementById("tbody");
+  tbody.innerHTML="";
+  rows.filter(r=>cat==="all"||r.cat===cat).forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td class="num">${r.q}</td>
+      <td><span class="algo">${r.name}</span></td>
+      <td><span class="tag ${tagClass(r.best)}">${r.best}</span></td>
+      <td><span class="tag ${tagClass(r.avg)}">${r.avg}</span></td>
+      <td><span class="tag ${tagClass(r.worst)}">${r.worst}</span></td>
+      <td><span class="tag tag-neutral">${r.space}</span></td>
+      <td><span class="note">${r.note}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+  if(!e.target.matches(".filter-btn"))return;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  render(e.target.dataset.cat);
+});
+
+render("all");
+</script>
